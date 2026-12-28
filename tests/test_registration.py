@@ -18,8 +18,7 @@ class TestRegistration:
         driver.find_element(*PASSWORD_FIELD).send_keys(password)
         driver.find_element(*REGISTER_BUTTON).click()
 
-        WebDriverWait(driver, 5).until(EC.url_contains("/login"))
-        assert "/login" in driver.current_url
+        assert WebDriverWait(driver, 5).until(EC.url_contains("/login"))
 
     def test_registration_with_short_password(self, driver):
         """Регистрация с паролем короче 6 символов: остаёмся на странице регистрации"""
@@ -32,4 +31,4 @@ class TestRegistration:
         driver.find_element(*PASSWORD_FIELD).send_keys(password)
         driver.find_element(*REGISTER_BUTTON).click()
 
-        assert "/register" in driver.current_url  
+        assert "/register" in driver.current_url

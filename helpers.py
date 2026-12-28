@@ -41,4 +41,4 @@ def login_user(driver, email, password):
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LOGIN_EMAIL_FIELD)).send_keys(email)
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LOGIN_PASSWORD_FIELD)).send_keys(password)
     driver.find_element(*LOGIN_BUTTON).click()
-    WebDriverWait(driver, 5).until_not(EC.url_contains("/login")) 
+    WebDriverWait(driver, 5).until_not(EC.url_contains("/login"))   
